@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Plushie: Native desktop GUI framework, powered by Iced</title>
+  <meta name="description" content="Build native desktop GUIs in Elixir, Gleam, Python, Ruby, and TypeScript. One renderer, five languages.">
+  <meta property="og:title" content="Plushie: Native desktop GUI framework, powered by Iced">
+  <meta property="og:description" content="Build native desktop GUIs in Elixir, Gleam, Python, Ruby, and TypeScript.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://plushie-ui.dev">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/plushie-checkbox-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/plushie-checkbox-32x32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="images/plushie-checkbox-192x192.png">
+  <link rel="apple-touch-icon" href="images/plushie-checkbox-180x180.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/prismjs@1/themes/prism-tomorrow.min.css" rel="stylesheet">
+</head>
+<body>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <img src="images/devil-plushie-toggle.webp" alt="Plushie mascot" class="mascot" width="220" height="171">
+      <div class="hero-text">
+        <p class="hero-lead">Have fun with <strong>Plushie</strong>...</p>
+        <h1>Build native desktop apps in
+          <a href="#elixir" class="lang-link elixir" data-target="elixir">Elixir</a>,
+          <a href="#gleam" class="lang-link gleam" data-target="gleam">Gleam</a>,
+          <a href="#python" class="lang-link python" data-target="python">Python</a>,
+          <a href="#ruby" class="lang-link ruby" data-target="ruby">Ruby</a>, and
+          <a href="#typescript" class="lang-link ts" data-target="typescript">TypeScript</a></h1>
+        <p class="subtitle">
+          One shared renderer built on
+          <a href="https://github.com/iced-rs/iced">Iced</a>.
+          Real native GUI, not Electron.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="languages-section" id="languages">
+  <div class="container">
+    <div class="tabs" data-active-lang="elixir">
+      <div class="tabs-inner" role="tablist" aria-label="Language SDKs">
+        <div class="tab-indicator"></div>
+        <button class="tab active" data-lang="elixir" role="tab" aria-selected="true" aria-controls="panel-elixir">Elixir</button>
+        <button class="tab" data-lang="gleam" role="tab" aria-selected="false" aria-controls="panel-gleam">Gleam</button>
+        <button class="tab" data-lang="python" role="tab" aria-selected="false" aria-controls="panel-python">Python</button>
+        <button class="tab" data-lang="ruby" role="tab" aria-selected="false" aria-controls="panel-ruby">Ruby</button>
+        <button class="tab" data-lang="typescript" role="tab" aria-selected="false" aria-controls="panel-typescript">TypeScript</button>
+      </div>
+    </div>
+
+    <div class="tab-panel active" data-lang="elixir" id="panel-elixir" role="tabpanel"><div class="lang-card-outer"><div class="lang-card-inner">
+      <div class="lang-header">
+        <a href="https://hex.pm/packages/plushie" class="lang-title">Elixir Plushie SDK</a>
+        <span class="lang-links"><a href="https://hexdocs.pm/plushie">Docs</a> <a href="https://github.com/plushie-ui/plushie-elixir">GitHub</a></span>
+      </div>
+      <div class="code-area"><pre><code class="language-elixir">defmodule Counter do
+  use Plushie.App
+  alias Plushie.Event.WidgetEvent
+
+  def init(_opts), do: %{count: 0}
+
+  def update(model, %WidgetEvent{type: :click, id: "inc"}),
+    do: %{model | count: model.count + 1}
+  def update(model, %WidgetEvent{type: :click, id: "dec"}),
+    do: %{model | count: model.count - 1}
+  def update(model, _event), do: model
+
+  def view(model) do
+    import Plushie.UI
+
+    window "main", title: "Counter" do
+      column padding: 16, spacing: 8 do
+        text("count", "Count: #{model.count}")
+        row spacing: 8 do
+          button("inc", "+")
+          button("dec", "-")
+        end
+      end
+    end
+  end
+end</code></pre></div>
+      <div class="code-area"><pre><code class="language-elixir">defmodule CounterTest do
+  use Plushie.Test.Case, app: Counter
+
+  test "count to two and screenshot" do
+    click("#inc")
+    click("#inc")
+
+    assert_text("#count", "Count: 2")
+    assert_screenshot("counter")
+  end
+end</code></pre></div>
+    </div></div></div>
+
+    <div class="tab-panel" data-lang="gleam" id="panel-gleam" role="tabpanel"><div class="lang-card-outer"><div class="lang-card-inner">
+      <div class="lang-header">
+        <a href="https://hex.pm/packages/plushie_gleam" class="lang-title">Gleam Plushie SDK</a>
+        <span class="lang-links"><a href="https://hexdocs.pm/plushie_gleam">Docs</a> <a href="https://github.com/plushie-ui/plushie-gleam">GitHub</a></span>
+      </div>
+      <div class="code-area"><pre><code class="language-rust">import gleam/int
+import plushie/command
+import plushie/event.{type Event, WidgetClick}
+import plushie/node.{type Node}
+import plushie/prop/padding
+import plushie/ui
+import plushie/widget/column
+import plushie/widget/row
+import plushie/widget/window
+
+pub type Model { Model(count: Int) }
+
+fn init() { #(Model(count: 0), command.none()) }
+
+fn update(model: Model, event: Event) {
+  case event {
+    WidgetClick(window_id: "main", id: "inc", ..) ->
+      #(Model(count: model.count + 1), command.none())
+    WidgetClick(window_id: "main", id: "dec", ..) ->
+      #(Model(count: model.count - 1), command.none())
+    _ -> #(model, command.none())
+  }
+}
+
+fn view(model: Model) -> Node {
+  ui.window("main", [window.Title("Counter")], [
+    ui.column("content",
+      [column.Padding(padding.all(16.0)), column.Spacing(8)], [
+      ui.text_("count",
+        "Count: " &lt;&gt; int.to_string(model.count)),
+      ui.row("buttons", [row.Spacing(8)], [
+        ui.button_("inc", "+"),
+        ui.button_("dec", "-"),
+      ]),
+    ]),
+  ])
+}</code></pre></div>
+      <div class="code-area"><pre><code class="language-rust">import gleam/option
+import gleeunit/should
+import plushie/testing
+import plushie/testing/element
+
+pub fn count_to_two_test() {
+  let ctx = testing.start(counter.app())
+  let ctx = testing.click(ctx, "inc")
+  let ctx = testing.click(ctx, "inc")
+
+  let assert option.Some(el) = testing.find(ctx, "count")
+  should.equal(element.text(el), option.Some("Count: 2"))
+  testing.screenshot(ctx, "counter")
+}</code></pre></div>
+    </div></div></div>
+
+    <div class="tab-panel" data-lang="python" id="panel-python" role="tabpanel"><div class="lang-card-outer"><div class="lang-card-inner">
+      <div class="lang-header">
+        <a href="https://pypi.org/project/plushie" class="lang-title">Python Plushie SDK</a>
+        <span class="lang-links"><a href="https://plushie-ui.github.io/plushie-python">Docs</a> <a href="https://github.com/plushie-ui/plushie-python">GitHub</a></span>
+      </div>
+      <div class="code-area"><pre><code class="language-python">from dataclasses import dataclass, replace
+
+import plushie
+from plushie import ui
+from plushie.events import Click
+
+@dataclass(frozen=True, slots=True)
+class Model:
+    count: int = 0
+
+class Counter(plushie.App[Model]):
+    def init(self) -> Model:
+        return Model()
+
+    def update(self, model, event):
+        match event:
+            case Click(id="inc"):
+                return replace(model, count=model.count + 1)
+            case Click(id="dec"):
+                return replace(model, count=model.count - 1)
+            case _:
+                return model
+
+    def view(self, model):
+        return ui.window("main",
+            ui.column(
+                ui.text("count", f"Count: {model.count}"),
+                ui.row(
+                    ui.button("inc", "+"),
+                    ui.button("dec", "-"),
+                    spacing=8,
+                ),
+                padding=16, spacing=8,
+            ),
+            title="Counter",
+        )</code></pre></div>
+      <div class="code-area"><pre><code class="language-python">from plushie.testing import AppFixture
+
+def test_count_to_two(plushie_pool):
+    with AppFixture(Counter, plushie_pool) as app:
+        app.click("#inc")
+        app.click("#inc")
+
+        assert app.text("#count") == "Count: 2"
+        app.save_screenshot("counter")</code></pre></div>
+    </div></div></div>
+
+    <div class="tab-panel" data-lang="ruby" id="panel-ruby" role="tabpanel"><div class="lang-card-outer"><div class="lang-card-inner">
+      <div class="lang-header">
+        <a href="https://rubygems.org/gems/plushie" class="lang-title">Ruby Plushie SDK</a>
+        <span class="lang-links"><a href="https://rubydoc.info/gems/plushie">Docs</a> <a href="https://github.com/plushie-ui/plushie-ruby">GitHub</a></span>
+      </div>
+      <div class="code-area"><pre><code class="language-ruby">require "plushie"
+
+class Counter
+  include Plushie::App
+
+  Model = Plushie::Model.define(:count)
+
+  def init(_opts) = Model.new(count: 0)
+
+  def update(model, event)
+    case event
+    in Event::Widget[type: :click, id: "inc"]
+      model.with(count: model.count + 1)
+    in Event::Widget[type: :click, id: "dec"]
+      model.with(count: model.count - 1)
+    else
+      model
+    end
+  end
+
+  def view(model)
+    window("main", title: "Counter") do
+      column(padding: 16, spacing: 8) do
+        text("count", "Count: #{model.count}")
+        row(spacing: 8) do
+          button("inc", "+")
+          button("dec", "-")
+        end
+      end
+    end
+  end
+end</code></pre></div>
+      <div class="code-area"><pre><code class="language-ruby">class CounterTest &lt; Plushie::Test::Case
+  app Counter
+
+  test "count to two and screenshot" do
+    click("#inc")
+    click("#inc")
+
+    assert_text("#count", "Count: 2")
+    screenshot("counter")
+  end
+end</code></pre></div>
+    </div></div></div>
+
+    <div class="tab-panel" data-lang="typescript" id="panel-typescript" role="tabpanel"><div class="lang-card-outer"><div class="lang-card-inner">
+      <div class="lang-header">
+        <a href="https://www.npmjs.com/package/plushie" class="lang-title">TypeScript Plushie SDK</a>
+        <span class="lang-links"><a href="https://github.com/plushie-ui/plushie-typescript">Docs</a> <a href="https://github.com/plushie-ui/plushie-typescript">GitHub</a></span>
+      </div>
+      <div class="code-area"><pre><code class="language-typescript">import { app } from "plushie"
+import { window, column, row, text, button } from "plushie/ui"
+
+type Model = { count: number }
+
+const inc = (s: Model): Model => ({ ...s, count: s.count + 1 })
+const dec = (s: Model): Model => ({ ...s, count: s.count - 1 })
+
+export default app&lt;Model&gt;({
+  init: { count: 0 },
+
+  view: (s) =>
+    window("main", { title: "Counter" }, [
+      column({ padding: 16, spacing: 8 }, [
+        text("count", `Count: ${s.count}`),
+        row({ spacing: 8 }, [
+          button("inc", "+", { onClick: inc }),
+          button("dec", "-", { onClick: dec }),
+        ]),
+      ]),
+    ]),
+})</code></pre></div>
+      <div class="code-area"><pre><code class="language-typescript">import { testWith } from "plushie/testing"
+import Counter from "./counter"
+
+testWith(Counter)("count to two", async ({ session }) => {
+  await session.click("#inc")
+  await session.click("#inc")
+
+  await session.assertText("#count", "Count: 2")
+  await session.screenshot("counter")
+})</code></pre></div>
+    </div></div></div>
+
+  </div>
+</section>
+
+<section class="architecture">
+  <div class="container">
+    <h2>How it works</h2>
+    <div class="arch-boxes">
+      <!-- Your Application -->
+      <div class="arch-app"><div class="lang-card-outer"><div class="lang-card-inner">
+        <svg viewBox="0 0 370 250" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;font-family:Inter,sans-serif">
+          <text x="185" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#4b5563">APPLICATION</text>
+          <text x="185" y="58" text-anchor="middle" font-size="15" fill="#6b7280">Desktop app, server dashboard,</text>
+          <text x="185" y="78" text-anchor="middle" font-size="15" fill="#6b7280">debug panel, embedded, ...</text>
+
+          <rect x="25" y="100" width="155" height="120" rx="12" fill="#f7f7f9" stroke="#c8c8d0" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <text x="103" y="135" text-anchor="middle" font-size="16" font-weight="600" fill="#4b5563">Your Code</text>
+          <text x="103" y="158" text-anchor="middle" font-size="14" fill="#6b7280">Whatever you</text>
+          <text x="103" y="178" text-anchor="middle" font-size="14" fill="#6b7280">want it to be</text>
+
+          <rect x="195" y="100" width="155" height="120" rx="12" fill="#ede9fe" stroke="#c4b0e8" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <text x="273" y="135" text-anchor="middle" font-size="16" font-weight="600" fill="#7c3aed">Plushie SDK</text>
+          <text x="273" y="158" text-anchor="middle" font-size="14" fill="#6b7280">Declarative UI,</text>
+          <text x="273" y="178" text-anchor="middle" font-size="14" fill="#6b7280">minimal deps</text>
+        </svg>
+      </div></div></div>
+
+      <!-- Transport -->
+      <div class="arch-transport">
+        <svg viewBox="0 0 120 200" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;font-family:Inter,sans-serif">
+          <line x1="0" y1="40" x2="120" y2="40" stroke="#c4b0e8" stroke-width="2.5" stroke-dasharray="6 3"/>
+          <polygon points="115,33 120,40 115,47" fill="#a78bfa"/>
+          <polygon points="5,33 0,40 5,47" fill="#a78bfa"/>
+          <text x="60" y="31" text-anchor="middle" font-size="13" fill="#7c3aed">Inter-Process</text>
+
+          <line x1="0" y1="80" x2="120" y2="80" stroke="#c4b0e8" stroke-width="2.5" stroke-dasharray="6 3"/>
+          <polygon points="115,73 120,80 115,87" fill="#a78bfa"/>
+          <polygon points="5,73 0,80 5,87" fill="#a78bfa"/>
+          <text x="60" y="71" text-anchor="middle" font-size="13" fill="#7c3aed">SSH</text>
+
+          <line x1="0" y1="120" x2="120" y2="120" stroke="#c4b0e8" stroke-width="2.5" stroke-dasharray="6 3"/>
+          <polygon points="115,113 120,120 115,127" fill="#a78bfa"/>
+          <polygon points="5,113 0,120 5,127" fill="#a78bfa"/>
+          <text x="60" y="111" text-anchor="middle" font-size="13" fill="#7c3aed">WebSocket</text>
+
+          <line x1="0" y1="160" x2="120" y2="160" stroke="#c4b0e8" stroke-width="2.5" stroke-dasharray="6 3"/>
+          <polygon points="115,153 120,160 115,167" fill="#a78bfa"/>
+          <polygon points="5,153 0,160 5,167" fill="#a78bfa"/>
+          <text x="60" y="151" text-anchor="middle" font-size="13" fill="#7c3aed">In-Process</text>
+        </svg>
+      </div>
+
+      <!-- Plushie Renderer -->
+      <div class="arch-renderer"><div class="lang-card-outer"><div class="lang-card-inner">
+        <svg viewBox="0 0 370 250" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;font-family:Inter,sans-serif">
+          <text x="185" y="30" text-anchor="middle" font-size="18" font-weight="700" fill="#7c3aed">PLUSHIE RENDERER</text>
+          <text x="185" y="58" text-anchor="middle" font-size="15" fill="#6b7280">Rust-based, language-agnostic</text>
+          <text x="185" y="78" text-anchor="middle" font-size="15" fill="#6b7280">wire protocol (MessagePack or JSON)</text>
+
+          <rect x="25" y="100" width="155" height="120" rx="12" fill="#ede9fe" stroke="#c4b0e8" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <text x="103" y="135" text-anchor="middle" font-size="16" font-weight="600" fill="#7c3aed">Native</text>
+          <text x="103" y="158" text-anchor="middle" font-size="14" fill="#6b7280">Desktop windows,</text>
+          <text x="103" y="178" text-anchor="middle" font-size="14" fill="#6b7280">no browser needed</text>
+
+          <rect x="195" y="100" width="155" height="120" rx="12" fill="#ede9fe" stroke="#c4b0e8" stroke-width="1.5" stroke-dasharray="6 4"/>
+          <text x="273" y="135" text-anchor="middle" font-size="16" font-weight="600" fill="#7c3aed">WASM</text>
+          <text x="273" y="158" text-anchor="middle" font-size="14" fill="#6b7280">Same codebase,</text>
+          <text x="273" y="178" text-anchor="middle" font-size="14" fill="#6b7280">runs in the browser</text>
+        </svg>
+      </div></div></div>
+    </div>
+    <div class="arch-descriptions">
+      <p class="arch-description">
+        Your app describes the UI; the renderer draws it. No Rust toolchain
+        required &mdash; the renderer is a pre-compiled binary you download,
+        like a database driver for native GUI.
+      </p>
+      <p class="arch-description">
+        Multiple users can connect to the same server-side app for shared
+        dashboards, collaborative sessions, and live mirroring &mdash; no
+        synchronization code required.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="container">
+    <h2>Why Plushie</h2>
+
+    <h3 class="feature-group">Native platform</h3>
+    <ul class="feature-list">
+      <li><strong>Cross-platform</strong> &mdash; Linux, macOS, and Windows from a single codebase.</li>
+      <li><strong>GPU rendering by Iced</strong> &mdash; not a browser, not Electron.</li>
+      <li><strong>Software fallback</strong> &mdash; tiny-skia for headless and CI environments.</li>
+      <li><strong>Accessibility</strong> &mdash; keyboard navigation, screen readers, and focus management via AccessKit.</li>
+      <li><strong>Platform effects</strong> &mdash; native file dialogs, clipboard access, and OS notifications.</li>
+      <li><strong>Multi-window</strong> &mdash; declare windows in your view. The framework manages the rest.</li>
+      <li><strong>Themes</strong> &mdash; built-in themes with custom palettes and per-widget style overrides.</li>
+    </ul>
+
+    <h3 class="feature-group">Developer experience</h3>
+    <ul class="feature-list">
+      <li><strong>Elm architecture</strong> &mdash; init, update, view. State in your language, pure functions, predictable updates.</li>
+      <li><strong>Built-in widgets</strong> &mdash; layout, input, display, interactive, and canvas.</li>
+      <li><strong>Canvas</strong> &mdash; shapes, paths, gradients, transforms, and interactive elements.</li>
+      <li><strong>Custom widgets</strong> &mdash; compose existing widgets, draw on canvas, or extend with native Rust.</li>
+      <li><strong>Hot reload</strong> &mdash; full state preservation (Elixir, Gleam). Live reload preserves model (Python, Ruby).</li>
+      <li><strong>No Rust toolchain required</strong> &mdash; the renderer is a pre-compiled binary.</li>
+    </ul>
+
+    <h3 class="feature-group">Testing and automation</h3>
+    <ul class="feature-list">
+      <li><strong>Real renderer</strong> &mdash; tests go through the actual binary, not fake implementations.</li>
+      <li><strong>Interact like a user</strong> &mdash; click, type, find elements, assert text.</li>
+      <li><strong>Visual regression</strong> &mdash; screenshot and tree-hash assertions for pixel and structural verification.</li>
+      <li><strong>Scripting</strong> &mdash; <code>.plushie</code> scripts for automation, demos, and smoke flows.</li>
+      <li><strong>Agent-friendly</strong> &mdash; multiple paths for agents and external tools to interact with a running app.</li>
+      <li><strong>Three backends</strong> &mdash; mock (milliseconds), headless (real pixels, CI-friendly), windowed (real GPU).</li>
+    </ul>
+
+    <h3 class="feature-group">Deployment</h3>
+    <ul class="feature-list">
+      <li><strong>Lightweight protocol</strong> &mdash; sends tree diffs, not pixel data, with event coalescing and rate limiting.</li>
+      <li><strong>Remote rendering</strong> &mdash; app on a server or embedded device, renderer on a display machine over SSH or TCP.</li>
+      <li><strong>Shared state</strong> &mdash; multiple clients connect to the same server-side app and see the same UI in real time. No CRDTs, no sync layer &mdash; the server is the single source of truth.</li>
+      <li><strong>WASM</strong> &mdash; same app in the browser for all languages. Fully client-side for Gleam and TypeScript.</li>
+      <li><strong>Standalone executables</strong> &mdash; bundle your app and the renderer into a single distributable binary (Python, TypeScript).</li>
+      <li><strong>Resilient</strong> &mdash; renderer crashes auto-recover. App exceptions caught and state reverted.</li>
+    </ul>
+  </div>
+</section>
+
+<div class="bottom-mascot">
+  <img src="images/devil-plushie-checkbox-biting.webp" alt="Plushie mascot biting a checkbox" width="512" height="559">
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-links">
+      <strong>GitHub:</strong>
+      <a href="https://github.com/plushie-ui/plushie-renderer">Renderer</a>
+      <a href="https://github.com/plushie-ui/plushie-elixir">Elixir</a>
+      <a href="https://github.com/plushie-ui/plushie-gleam">Gleam</a>
+      <a href="https://github.com/plushie-ui/plushie-python">Python</a>
+      <a href="https://github.com/plushie-ui/plushie-ruby">Ruby</a>
+      <a href="https://github.com/plushie-ui/plushie-typescript">TypeScript</a>
+    </div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1/prism.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-elixir.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-python.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-ruby.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-typescript.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1/components/prism-rust.min.js"></script>
+</body>
+</html>
