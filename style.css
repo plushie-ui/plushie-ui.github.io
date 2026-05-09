@@ -17,6 +17,7 @@
   --python: #306998;     --python-bg: #e3eeff;   --python-code: #121e2e;
   --ruby: #cc342d;       --ruby-bg: #ffe8e8;     --ruby-code: #2a1515;
   --ts: #3178c6;         --ts-bg: #e6f0ff;       --ts-code: #121a2e;
+  --rust: #ce422b;       --rust-bg: #fff3ef;     --rust-code: #2a1510;
 }
 
 html { scroll-behavior: smooth; }
@@ -83,7 +84,7 @@ section { padding: 32px 0; }
 }
 
 .hero-text h1 {
-  font-size: 1.9rem;
+  font-size: 1.7rem;
   font-weight: 800;
   line-height: 1.3;
   color: var(--text);
@@ -105,6 +106,7 @@ section { padding: 32px 0; }
 .lang-link.python { color: var(--python); }
 .lang-link.ruby { color: var(--ruby); }
 .lang-link.ts { color: var(--ts); }
+.lang-link.rust { color: var(--rust); }
 
 @media (max-width: 640px) {
   .hero-inner { flex-direction: column; text-align: center; }
@@ -163,12 +165,14 @@ section { padding: 32px 0; }
 .tabs[data-active-lang="python"]     { background: var(--python-bg); }
 .tabs[data-active-lang="ruby"]       { background: var(--ruby-bg); }
 .tabs[data-active-lang="typescript"] { background: var(--ts-bg); }
+.tabs[data-active-lang="rust"]       { background: var(--rust-bg); }
 
 .tabs[data-active-lang="elixir"] .tabs-inner     { border-color: #c4b0e8; }
 .tabs[data-active-lang="gleam"] .tabs-inner       { border-color: #e8a0d8; }
 .tabs[data-active-lang="python"] .tabs-inner      { border-color: #94b8d8; }
 .tabs[data-active-lang="ruby"] .tabs-inner        { border-color: #e0a0a0; }
 .tabs[data-active-lang="typescript"] .tabs-inner  { border-color: #94b0d8; }
+.tabs[data-active-lang="rust"] .tabs-inner        { border-color: #d4956c; }
 
 .tab {
   padding: 8px 20px;
@@ -215,6 +219,8 @@ section { padding: 32px 0; }
 .tab-panel[data-lang="ruby"] .lang-card-inner         { border-color: #e0a0a0; }
 .tab-panel[data-lang="typescript"] .lang-card-outer  { background: var(--ts-bg); }
 .tab-panel[data-lang="typescript"] .lang-card-inner   { border-color: #94b0d8; }
+.tab-panel[data-lang="rust"] .lang-card-outer        { background: var(--rust-bg); }
+.tab-panel[data-lang="rust"] .lang-card-inner         { border-color: #d4956c; }
 
 /* ── Card header ──────────────────────────────────────────────────────────── */
 
@@ -241,6 +247,7 @@ section { padding: 32px 0; }
 .tab-panel[data-lang="python"] .lang-title      { color: var(--python); }
 .tab-panel[data-lang="ruby"] .lang-title        { color: var(--ruby); }
 .tab-panel[data-lang="typescript"] .lang-title  { color: var(--ts); }
+.tab-panel[data-lang="rust"] .lang-title        { color: var(--rust); }
 
 .lang-links {
   margin-left: auto;
@@ -279,6 +286,7 @@ section { padding: 32px 0; }
 .tab-panel[data-lang="python"] .code-area     { background: var(--python-code); }
 .tab-panel[data-lang="ruby"] .code-area       { background: var(--ruby-code); }
 .tab-panel[data-lang="typescript"] .code-area  { background: var(--ts-code); }
+.tab-panel[data-lang="rust"] .code-area        { background: var(--rust-code); }
 
 /* ── Architecture ─────────────────────────────────────────────────────────── */
 

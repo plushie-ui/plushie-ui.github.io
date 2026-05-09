@@ -1,5 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const langs = ['elixir', 'gleam', 'python', 'ruby', 'typescript'];
+  const langs = ['elixir', 'gleam', 'python', 'ruby', 'typescript', 'rust'];
 
   const langColors = {
     elixir: '#4e2a8e',
@@ -7,6 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     python: '#306998',
     ruby: '#cc342d',
     typescript: '#3178c6',
+    rust: '#ce422b',
   };
 
   const indicator = document.querySelector('.tab-indicator');

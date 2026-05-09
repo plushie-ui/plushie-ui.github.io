@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Plushie: Native desktop GUI framework, powered by Iced</title>
-  <meta name="description" content="Build native desktop GUIs in Elixir, Gleam, Python, Ruby, and TypeScript. One renderer, five languages.">
+  <meta name="description" content="Build native desktop GUIs in Elixir, Gleam, Python, Ruby, TypeScript, and Rust. One renderer, six languages.">
   <meta property="og:title" content="Plushie: Native desktop GUI framework, powered by Iced">
-  <meta property="og:description" content="Build native desktop GUIs in Elixir, Gleam, Python, Ruby, and TypeScript.">
+  <meta property="og:description" content="Build native desktop GUIs in Elixir, Gleam, Python, Ruby, TypeScript, and Rust.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://plushie-ui.dev">
   <link rel="icon" type="image/png" sizes="16x16" href="images/plushie-checkbox-16x16.png">
@@ -31,7 +31,8 @@
           <a href="#elixir" class="lang-link elixir" data-target="elixir">Elixir</a>,
           <a href="#gleam" class="lang-link gleam" data-target="gleam">Gleam</a>,
           <a href="#python" class="lang-link python" data-target="python">Python</a>,
-          <a href="#ruby" class="lang-link ruby" data-target="ruby">Ruby</a>, and
+          <a href="#ruby" class="lang-link ruby" data-target="ruby">Ruby</a>,
+          <a href="#rust" class="lang-link rust" data-target="rust">Rust</a>, and
           <a href="#typescript" class="lang-link ts" data-target="typescript">TypeScript</a></h1>
         <p class="subtitle">
           One shared renderer built on
@@ -52,6 +53,7 @@
         <button class="tab" data-lang="gleam" role="tab" aria-selected="false" aria-controls="panel-gleam">Gleam</button>
         <button class="tab" data-lang="python" role="tab" aria-selected="false" aria-controls="panel-python">Python</button>
         <button class="tab" data-lang="ruby" role="tab" aria-selected="false" aria-controls="panel-ruby">Ruby</button>
+        <button class="tab" data-lang="rust" role="tab" aria-selected="false" aria-controls="panel-rust">Rust</button>
         <button class="tab" data-lang="typescript" role="tab" aria-selected="false" aria-controls="panel-typescript">TypeScript</button>
       </div>
     </div>
@@ -106,8 +108,9 @@ end</code></pre></div>
         <span class="lang-links"><a href="https://hexdocs.pm/plushie_gleam">Docs</a> <a href="https://github.com/plushie-ui/plushie-gleam">GitHub</a></span>
       </div>
       <div class="code-area"><pre><code class="language-rust">import gleam/int
+import plushie/app
 import plushie/command
-import plushie/event.{type Event, WidgetClick}
+import plushie/event.{type Event, Click, EventTarget, Widget}
 import plushie/node.{type Node}
 import plushie/prop/padding
 import plushie/ui
@@ -121,31 +124,36 @@ fn init() { #(Model(count: 0), command.none()) }
 
 fn update(model: Model, event: Event) {
   case event {
-    WidgetClick(window_id: "main", id: "inc", ..) ->
+    Widget(Click(target: EventTarget(id: "inc", ..))) ->
       #(Model(count: model.count + 1), command.none())
-    WidgetClick(window_id: "main", id: "dec", ..) ->
+    Widget(Click(target: EventTarget(id: "dec", ..))) ->
       #(Model(count: model.count - 1), command.none())
     _ -> #(model, command.none())
   }
 }
 
-fn view(model: Model) -> Node {
-  ui.window("main", [window.Title("Counter")], [
-    ui.column("content",
-      [column.Padding(padding.all(16.0)), column.Spacing(8)], [
-      ui.text_("count",
-        "Count: " &lt;&gt; int.to_string(model.count)),
-      ui.row("buttons", [row.Spacing(8)], [
-        ui.button_("inc", "+"),
-        ui.button_("dec", "-"),
+fn view(model: Model) -> List(Node) {
+  [
+    ui.window("main", [window.Title("Counter")], [
+      ui.column("content",
+        [column.Padding(padding.all(16.0)), column.Spacing(8.0)], [
+        ui.text_("count",
+          "Count: " &lt;&gt; int.to_string(model.count)),
+        ui.row("buttons", [row.Spacing(8.0)], [
+          ui.button_("inc", "+"),
+          ui.button_("dec", "-"),
+        ]),
       ]),
     ]),
-  ])
-}</code></pre></div>
+  ]
+}
+
+pub fn app() { app.simple(init, update, view) }</code></pre></div>
       <div class="code-area"><pre><code class="language-rust">import gleam/option
 import gleeunit/should
 import plushie/testing
 import plushie/testing/element
+import my_app/counter
 
 pub fn count_to_two_test() {
   let ctx = testing.start(counter.app())
@@ -154,7 +162,6 @@ pub fn count_to_two_test() {
 
   let assert option.Some(el) = testing.find(ctx, "count")
   should.equal(element.text(el), option.Some("Count: 2"))
-  testing.screenshot(ctx, "counter")
 }</code></pre></div>
     </div></div></div>
 
@@ -260,6 +267,70 @@ end</code></pre></div>
 end</code></pre></div>
     </div></div></div>
 
+    <div class="tab-panel" data-lang="rust" id="panel-rust" role="tabpanel"><div class="lang-card-outer"><div class="lang-card-inner">
+      <div class="lang-header">
+        <a href="https://crates.io/crates/plushie" class="lang-title">Rust Plushie SDK</a>
+        <span class="lang-links"><a href="https://docs.rs/plushie">Docs</a> <a href="https://github.com/plushie-ui/plushie-rust">GitHub</a></span>
+      </div>
+      <div class="code-area"><pre><code class="language-rust">use plushie::prelude::*;
+
+struct Counter {
+    count: i32,
+}
+
+impl App for Counter {
+    type Model = Self;
+
+    fn init() -> (Self, Command) {
+        (Counter { count: 0 }, Command::none())
+    }
+
+    fn update(model: &amp;mut Self, event: Event) -> Command {
+        match event.widget_match() {
+            Some(Click("inc")) => model.count += 1,
+            Some(Click("dec")) => model.count -= 1,
+            _ => {}
+        }
+        Command::none()
+    }
+
+    fn view(model: &amp;Self, _widgets: &amp;mut WidgetRegistrar) -> ViewList {
+        window("main")
+            .title("Counter")
+            .child(
+                column()
+                    .padding(16)
+                    .spacing(8.0)
+                    .child(text(&amp;format!("Count: {}", model.count)).id("count"))
+                    .child(
+                        row()
+                            .spacing(8.0)
+                            .children([button("inc", "+"), button("dec", "-")]),
+                    ),
+            )
+            .into()
+    }
+}
+
+fn main() -> plushie::Result {
+    plushie::run::&lt;Counter&gt;()
+}</code></pre></div>
+      <div class="code-area"><pre><code class="language-rust">#[cfg(test)]
+mod tests {
+    use super::*;
+    use plushie::test::TestSession;
+
+    #[test]
+    fn count_to_two() {
+        let mut session = TestSession::&lt;Counter&gt;::start();
+        session.click("inc");
+        session.click("inc");
+
+        session.assert_text("count", "Count: 2");
+    }
+}</code></pre></div>
+    </div></div></div>
+
     <div class="tab-panel" data-lang="typescript" id="panel-typescript" role="tabpanel"><div class="lang-card-outer"><div class="lang-card-inner">
       <div class="lang-header">
         <a href="https://www.npmjs.com/package/plushie" class="lang-title">TypeScript Plushie SDK</a>
@@ -275,6 +346,7 @@ const dec = (s: Model): Model => ({ ...s, count: s.count - 1 })
 
 export default app&lt;Model&gt;({
   init: { count: 0 },
+  update: (s) => s as Model,
 
   view: (s) =>
     window("main", { title: "Counter" }, [
@@ -295,7 +367,7 @@ testWith(Counter)("count to two", async ({ session }) => {
   await session.click("#inc")
 
   await session.assertText("#count", "Count: 2")
-  await session.screenshot("counter")
+  await session.assertScreenshot("counter")
 })</code></pre></div>
     </div></div></div>
 
@@ -444,6 +516,7 @@ testWith(Counter)("count to two", async ({ session }) => {
       <a href="https://github.com/plushie-ui/plushie-gleam">Gleam</a>
       <a href="https://github.com/plushie-ui/plushie-python">Python</a>
       <a href="https://github.com/plushie-ui/plushie-ruby">Ruby</a>
+      <a href="https://github.com/plushie-ui/plushie-rust">Rust</a>
       <a href="https://github.com/plushie-ui/plushie-typescript">TypeScript</a>
     </div>
   </div>
